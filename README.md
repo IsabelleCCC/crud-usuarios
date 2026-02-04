@@ -45,6 +45,9 @@ JWT_SECRET_KEY=<key para access token>
 JWT_REFRESH_SECRET_KEY=<key para refresh token>
 ALGORITHM=HS256
 
+REDIS_PORT=<porta redis>
+APP_PORT=<porta app>
+
 ```
 
 ### 3. Subir os containers

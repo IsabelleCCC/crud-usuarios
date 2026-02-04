@@ -2,9 +2,9 @@ services:
   app:
     build: .
     container_name: crud_usuarios_app
-    command: uv run uvicorn backend.app.main:app --host 0.0.0.0 --port 8080
+    command: uv run uvicorn backend.app.main:app --host 0.0.0.0 --port ${APP_PORT}
     ports:
-      - "8080:8080"
+      - "${APP_PORT}:${APP_PORT}"
     volumes:
       - ./backend:/app/backend
     env_file:
@@ -17,11 +17,11 @@ services:
     image: postgres:16-alpine
     container_name: crud_usuarios_db
     environment:
-      POSTGRES_DB: crud_usuarios_db
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "5432:5432"
+      - "${DB_PORT}:${DB_PORT}"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
@@ -29,7 +29,7 @@ services:
     image: redis:7.4-alpine
     container_name: crud_usuarios_cache
     ports:
-      - "6379:6379"
+      - "${REDIS_PORT}:${REDIS_PORT}"
 
 volumes:
   postgres_data:
